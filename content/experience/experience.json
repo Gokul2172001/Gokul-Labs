@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cameo-sdet",
+    "company": "Cameo Corporate Services Limited",
+    "role": "SDET",
+    "type": "Full-time",
+    "location": "Chennai, India",
+    "startDate": "Aug 2025",
+    "endDate": "Present",
+    "current": true,
+    "description": "Designing and building scalable Playwright automation frameworks from scratch using TypeScript and Cucumber BDD. Driving 80% reduction in manual testing effort.",
+    "responsibilities": [
+      "Designed and implemented a Playwright Automation Framework from scratch using TypeScript and Cucumber BDD",
+      "Automated Key UI workflows and regression scenarios to improve testing efficiency",
+      "Built a developer-friendly execution and reporting interface with MSExcel integration",
+      "Implemented workflow automation using n8n with AI integration to support automation pipelines"
+    ],
+    "achievements": [
+      "Reduced manual testing report effort by ~80% through automation",
+      "Built complete Playwright framework from scratch — zero to production",
+      "Integrated n8n + AI for intelligent automation pipeline orchestration"
+    ],
+    "technologies": ["Playwright", "TypeScript", "Cucumber", "BDD", "n8n", "MSExcel", "AI Integration"]
+  },
+  {
+    "id": "ads-junior",
+    "company": "Alldirectionsource Technologies Pvt Ltd",
+    "role": "Junior Automation Test Engineer",
+    "type": "Full-time",
+    "location": "Chennai, India",
+    "startDate": "Aug 2023",
+    "endDate": "Aug 2025",
+    "current": false,
+    "description": "Built comprehensive automation frameworks for dynamic enterprise projects, led QA teams, and conducted API and performance testing across multiple client applications.",
+    "responsibilities": [
+      "Constructed and completed a comprehensive automation framework for dynamic projects",
+      "Conducted API Testing using Postman and REST Assured for performance and functionality validation",
+      "Managed Test Reports submissions post-build deployment for manual and automation tests",
+      "Led QA Team, provided demos and knowledge transfer to new joiners"
+    ],
+    "achievements": [
+      "Led performance and penetration testing using JMeter identifying critical vulnerabilities",
+      "Built BDD + Playwright automation framework for CRE-Audit Data Management tool",
+      "Validated Throq Test automation dashboards ensuring stability of core workflows",
+      "Successfully onboarded and trained new QA team members"
+    ],
+    "technologies": ["Selenium", "Java", "TestNG", "REST Assured", "Postman", "JMeter", "Playwright", "Cucumber", "BDD", "Agile"]
+  }
+]

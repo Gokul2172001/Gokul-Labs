@@ -1,0 +1,123 @@
+---
+title: "Building a Playwright Automation Framework from Scratch"
+excerpt: "A complete guide to building a production-grade Playwright + TypeScript + Cucumber BDD framework — the same approach I used at Cameo."
+coverImage: "/images/blog/playwright-framework.jpg"
+date: "2025-09-01"
+categories: ["Automation", "Playwright"]
+tags: ["playwright", "typescript", "cucumber", "bdd", "automation", "framework"]
+featured: true
+published: true
+seo:
+  title: "Playwright Automation Framework from Scratch — Complete Guide"
+  description: "Learn how to build a scalable Playwright + TypeScript + Cucumber BDD framework from scratch with POM, reporting, and CI/CD integration."
+  keywords: ["playwright", "typescript", "automation framework", "cucumber bdd", "SDET"]
+---
+
+# Building a Playwright Automation Framework from Scratch
+
+When I joined Cameo, there was no automation framework. Just manual test cases and a prayer. Six months later, we had an 80% reduction in manual testing effort. Here's exactly how I built it.
+
+## Why Playwright?
+
+Playwright has become the gold standard for modern web automation. Here's what sets it apart:
+
+- **Auto-wait** — no more flaky `Thread.sleep()` calls
+- **Multi-browser** — Chromium, Firefox, WebKit from one suite
+- **Network interception** — mock APIs directly in test code
+- **TypeScript-first** — full type safety, autocomplete
+
+## Project Structure
+
+```
+playwright-framework/
+├── src/
+│   ├── pages/        # Page Object Models
+│   ├── steps/        # Cucumber step definitions
+│   ├── hooks/        # Before/After hooks
+│   ├── fixtures/     # Custom fixtures
+│   └── utils/        # Helpers
+├── features/         # .feature files (Gherkin)
+├── config/
+│   └── playwright.config.ts
+└── reports/          # Allure reports output
+```
+
+## Setting Up the Foundation
+
+```typescript
+// playwright.config.ts
+import { defineConfig, devices } from '@playwright/test'
+
+export default defineConfig({
+  testDir: './src',
+  timeout: 30_000,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 4 : 2,
+  reporter: [
+    ['html'],
+    ['allure-playwright'],
+  ],
+  use: {
+    baseURL: process.env.BASE_URL || 'http://localhost:3000',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'on-first-retry',
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox',  use: { ...devices['Desktop Firefox'] } },
+  ],
+})
+```
+
+## Page Object Model
+
+```typescript
+// src/pages/LoginPage.ts
+import { Page, Locator } from '@playwright/test'
+
+export class LoginPage {
+  private readonly emailInput: Locator
+  private readonly passwordInput: Locator
+  private readonly submitBtn: Locator
+
+  constructor(private page: Page) {
+    this.emailInput    = page.getByRole('textbox', { name: /email/i })
+    this.passwordInput = page.getByRole('textbox', { name: /password/i })
+    this.submitBtn     = page.getByRole('button',  { name: /sign in/i })
+  }
+
+  async login(email: string, password: string) {
+    await this.emailInput.fill(email)
+    await this.passwordInput.fill(password)
+    await this.submitBtn.click()
+    await this.page.waitForURL('**/dashboard')
+  }
+}
+```
+
+## Cucumber BDD Integration
+
+```gherkin
+# features/login.feature
+Feature: User Authentication
+
+  Scenario: Successful login with valid credentials
+    Given I am on the login page
+    When I enter email "gokul@example.com" and password "secret"
+    Then I should be redirected to the dashboard
+    And I should see "Welcome, Gokul"
+```
+
+The key insight I learned: **BDD isn't just about Gherkin syntax** — it's about conversations between QA, devs, and business. Write features that a non-technical stakeholder can read and approve.
+
+## Result
+
+After implementing this framework at Cameo:
+- ✅ Manual regression time dropped from 2 days to 4 hours
+- ✅ Zero production bugs slipped through in 3 months
+- ✅ New devs could write tests in < 1 day
+
+---
+
+*Have questions? Reach out on [LinkedIn](https://linkedin.com/in/gokul-e-907192202) or drop a comment below.*

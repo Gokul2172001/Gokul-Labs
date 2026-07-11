@@ -1,0 +1,169 @@
+[
+  {
+    "slug": "playwright-automation-framework",
+    "title": "Playwright Automation Framework — Cameo",
+    "description": "Production-grade E2E automation framework built from scratch using Playwright, TypeScript and Cucumber BDD. Reduced manual regression effort by 80%.",
+    "longDescription": "Designed and implemented a complete Playwright automation framework at Cameo Corporate Services from the ground up. The framework covers UI workflows, API testing, and integrates with MSExcel for execution reporting. Achieved an 80% reduction in manual testing effort across regression cycles.",
+    "heroImage": "🎭",
+    "screenshots": [],
+    "techStack": [
+      { "name": "Playwright" },
+      { "name": "TypeScript" },
+      { "name": "Cucumber BDD" },
+      { "name": "MSExcel" },
+      { "name": "Node.js" },
+      { "name": "GitHub Actions" }
+    ],
+    "categories": ["Automation", "Framework"],
+    "tags": ["playwright", "typescript", "cucumber", "bdd", "automation", "framework"],
+    "features": [
+      "Page Object Model (POM) design pattern",
+      "BDD with Cucumber and Gherkin feature files",
+      "Cross-browser support (Chromium, Firefox, WebKit)",
+      "MSExcel-based execution and reporting interface",
+      "Parallel test execution with configurable workers",
+      "Screenshot and video capture on failure",
+      "Retry logic for flaky test handling",
+      "CI/CD integration with GitHub Actions"
+    ],
+    "challenges": [
+      "Building framework from zero with no existing automation infrastructure",
+      "Designing a non-technical reporting interface for stakeholders",
+      "Handling dynamic form elements across multiple application modules"
+    ],
+    "learnings": [
+      "Deep understanding of Playwright's auto-wait and locator strategies",
+      "Importance of data-driven test design for scalability",
+      "Effective BDD communication with non-technical stakeholders"
+    ],
+    "folderStructure": "playwright-framework/\n├── src/\n│   ├── pages/          # Page Object Models\n│   ├── steps/          # Cucumber step definitions\n│   ├── hooks/          # Before/After test hooks\n│   ├── fixtures/       # Custom Playwright fixtures\n│   └── utils/          # Helper utilities\n├── features/           # .feature files (Gherkin)\n├── reports/            # Allure & HTML reports\n├── playwright.config.ts\n└── package.json",
+    "githubUrl": "https://github.com/Gokul2172001",
+    "liveUrl": null,
+    "docsUrl": null,
+    "relatedProjects": ["cre-audit-automation", "n8n-qa-workflows"],
+    "featured": true,
+    "status": "completed",
+    "date": "2025-08-01"
+  },
+  {
+    "slug": "cre-audit-automation",
+    "title": "CRE-Audit Automation Suite",
+    "description": "Comprehensive automation framework for the CRE-Audit Data Management and Report Tool using Playwright + Cucumber BDD with API testing.",
+    "longDescription": "Built a full automation suite for the CRE-Audit Data Management tool covering dynamic form automation, API validation with Postman, and team onboarding. Led QA team demo and knowledge transfer sessions.",
+    "heroImage": "📊",
+    "screenshots": [],
+    "techStack": [
+      { "name": "Playwright" },
+      { "name": "Cucumber BDD" },
+      { "name": "Postman" },
+      { "name": "REST Assured" },
+      { "name": "Java" }
+    ],
+    "categories": ["Automation", "API Testing"],
+    "tags": ["playwright", "cucumber", "bdd", "api-testing", "postman", "rest-assured"],
+    "features": [
+      "Dynamic form automation with Playwright",
+      "API testing with Postman and REST Assured",
+      "BDD feature files for business-readable tests",
+      "QA team onboarding documentation",
+      "Post-deployment test execution",
+      "Daily automation script execution"
+    ],
+    "challenges": [
+      "Handling complex dynamic form validation scenarios",
+      "Coordinating API and UI test coverage seamlessly"
+    ],
+    "learnings": [
+      "Combining UI and API test layers in a single BDD suite",
+      "Effective QA team knowledge transfer strategies"
+    ],
+    "folderStructure": "cre-audit-automation/\n├── src/\n│   ├── pages/\n│   ├── steps/\n│   └── api/\n├── features/\n├── postman/\n│   └── collections/\n└── reports/",
+    "githubUrl": "https://github.com/Gokul2172001",
+    "liveUrl": null,
+    "docsUrl": null,
+    "relatedProjects": ["playwright-automation-framework"],
+    "featured": true,
+    "status": "completed",
+    "date": "2024-06-01"
+  },
+  {
+    "slug": "n8n-qa-workflows",
+    "title": "n8n QA Automation Workflows",
+    "description": "AI-integrated n8n workflows that automate test pipeline orchestration — auto-trigger suites, post results to Slack, and create Jira bugs on failure.",
+    "longDescription": "Implemented workflow automation using n8n with AI integration to support automation pipelines at Cameo. Workflows auto-trigger regression suites, process results, and notify the team via Slack — reducing manual pipeline management to near zero.",
+    "heroImage": "🔄",
+    "screenshots": [],
+    "techStack": [
+      { "name": "n8n" },
+      { "name": "AI Integration" },
+      { "name": "REST APIs" },
+      { "name": "Playwright" },
+      { "name": "Slack API" }
+    ],
+    "categories": ["Workflow Automation", "AI"],
+    "tags": ["n8n", "workflow", "automation", "ai", "integration", "slack"],
+    "features": [
+      "Auto-trigger regression suite on code merge",
+      "AI-powered test failure analysis",
+      "Slack notification with test summary",
+      "Auto-create Jira tickets on critical failures",
+      "Email digest reports for stakeholders",
+      "Scheduled nightly regression execution"
+    ],
+    "challenges": [
+      "Designing reliable trigger mechanisms for CI events",
+      "Integrating AI analysis with existing test output format"
+    ],
+    "learnings": [
+      "n8n is extremely powerful for QA pipeline orchestration",
+      "AI integration dramatically speeds up root cause analysis"
+    ],
+    "folderStructure": "n8n-workflows/\n├── workflows/\n│   ├── regression-trigger.json\n│   ├── slack-reporter.json\n│   └── ai-failure-analyzer.json\n└── README.md",
+    "githubUrl": "https://github.com/Gokul2172001",
+    "liveUrl": null,
+    "docsUrl": null,
+    "relatedProjects": ["playwright-automation-framework"],
+    "featured": true,
+    "status": "completed",
+    "date": "2025-09-01"
+  },
+  {
+    "slug": "fettello-performance-testing",
+    "title": "Fettello Performance & Penetration Testing",
+    "description": "Lead performance and penetration testing for Fettello — a healthcare service platform — using JMeter to identify vulnerabilities and optimize scalability.",
+    "longDescription": "Automated regression workflows and conducted performance testing using JMeter for Fettello, a quality healthcare service platform for corporates. Led penetration testing initiatives identifying and reporting critical vulnerabilities.",
+    "heroImage": "⚡",
+    "screenshots": [],
+    "techStack": [
+      { "name": "JMeter" },
+      { "name": "Selenium" },
+      { "name": "Java" },
+      { "name": "TestNG" }
+    ],
+    "categories": ["Performance Testing", "Security"],
+    "tags": ["jmeter", "performance", "penetration-testing", "security", "selenium"],
+    "features": [
+      "Load and stress testing with JMeter",
+      "Penetration testing and vulnerability identification",
+      "Regression automation with Selenium",
+      "Performance benchmarking and reporting",
+      "System scalability analysis"
+    ],
+    "challenges": [
+      "Identifying subtle performance bottlenecks under varied load profiles",
+      "Balancing security testing thoroughness with delivery timelines"
+    ],
+    "learnings": [
+      "Deep understanding of JMeter thread groups and listeners",
+      "Healthcare systems require extra diligence in security testing"
+    ],
+    "folderStructure": "fettello-performance/\n├── jmeter/\n│   ├── test-plans/\n│   └── results/\n├── selenium/\n│   └── regression/\n└── reports/",
+    "githubUrl": "https://github.com/Gokul2172001",
+    "liveUrl": null,
+    "docsUrl": null,
+    "relatedProjects": [],
+    "featured": false,
+    "status": "completed",
+    "date": "2024-01-01"
+  }
+]
