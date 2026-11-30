@@ -1,190 +1,118 @@
 /* ── Blog ────────────────────────────────────────────────────────────── */
 export interface BlogPost {
-  slug:        string
-  title:       string
-  excerpt:     string
-  content:     string
-  coverImage:  string
-  date:        string
+  slug: string
+  title: string
+  excerpt: string
+  content: string
+  coverImage: string
+  date: string
   readingTime: string
-  categories:  string[]
-  tags:        string[]
-  featured:    boolean
-  published:   boolean
-  seo?: {
-    title?:       string
-    description?: string
-    keywords?:    string[]
-  }
+  categories: string[]
+  tags: string[]
+  featured: boolean
+  published: boolean
+  seo?: { title?: string; description?: string; keywords?: string[] }
 }
 
-/* ── Project ─────────────────────────────────────────────────────────── */
-export interface Project {
-  slug:             string
-  title:            string
-  description:      string
-  longDescription:  string
-  heroImage:        string
-  screenshots:      string[]
-  techStack:        TechItem[]
-  categories:       string[]
-  tags:             string[]
-  features:         string[]
-  challenges:       string[]
-  learnings:        string[]
-  folderStructure?: string
-  githubUrl?:       string
-  liveUrl?:         string
-  docsUrl?:         string
-  relatedProjects:  string[]
-  featured:         boolean
-  status:           'completed' | 'in-progress' | 'planned'
-  date:             string
+/* ── Profile ─────────────────────────────────────────────────────────── */
+export interface Profile {
+  role: string
+  summary: string
+  facts: { label: string; value: string }[]
+  about: string[]
+  focus: { title: string; description: string }[]
+  education: { institution: string; degree: string; period: string; place: string }[]
 }
 
 /* ── Experience ──────────────────────────────────────────────────────── */
 export interface Experience {
-  id:               string
-  company:          string
-  role:             string
-  type:             string
-  location:         string
-  startDate:        string
-  endDate:          string | 'Present'
-  description:      string
-  responsibilities: string[]
-  achievements:     string[]
-  technologies:     string[]
-  companyLogo?:     string
-  companyUrl?:      string
-  current:          boolean
+  id: string
+  company: string
+  role: string
+  location: string
+  startDate: string
+  endDate: string
+  current: boolean
+  context: string
+  summary: string
+  highlights: string[]
+  details: string[]
+  technologies: string[]
 }
 
-/* ── Skill ───────────────────────────────────────────────────────────── */
-export interface Skill {
-  name:        string
-  icon:        string
-  category:    SkillCategory
-  proficiency: number        // 0–100
-  years:       number
-  featured:    boolean
+/* ── Projects ────────────────────────────────────────────────────────── */
+export type ProjectKind = 'automation' | 'performance' | 'testing'
+
+export interface Project {
+  slug: string
+  title: string
+  company: string
+  domain: string
+  status: string
+  kind: ProjectKind
+  featured: boolean
+  defaultOpen?: boolean
+  summary: string
+  highlights: string[]
+  technologies: string[]
 }
 
-export type SkillCategory =
-  | 'automation'
-  | 'programming'
-  | 'api-testing'
-  | 'performance'
-  | 'frameworks'
-  | 'tools'
-  | 'cloud'
-  | 'devops'
-  | 'ai'
-  | 'methodologies'
+export interface PersonalProject {
+  id: string
+  name: string
+  description: string
+  technologies: string[]
+  repoName?: string
+  note?: string
+}
+
+/* ── Skills ──────────────────────────────────────────────────────────── */
+export interface SkillGroup {
+  id: string
+  title: string
+  items: string[]
+  note?: string
+}
+
+/* ── Workflow and AI ─────────────────────────────────────────────────── */
+export interface WorkflowContent {
+  intro: string
+  pipelineTitle: string
+  pipeline: { label: string; detail: string }[]
+  items: { id: string; title: string; description: string; tags: string[] }[]
+}
+
+/* ── Achievements ────────────────────────────────────────────────────── */
+export interface Achievements {
+  stats: { value: string; label: string; href: string }[]
+  runtimeTitle: string
+  runtimeNote: string
+  runtime: { label: string; minutes: number; display: string; kind: 'suite' | 'combined' }[]
+  results: { title: string; description: string }[]
+  certifications: { title: string; issuer: string }[]
+}
 
 /* ── GitHub ──────────────────────────────────────────────────────────── */
-export interface GitHubStats {
-  username:      string
-  name:          string
-  bio:           string
-  avatar:        string
-  followers:     number
-  following:     number
-  publicRepos:   number
-  totalStars:    number
-  totalCommits:  number
-  topLanguages:  { name: string; percentage: number; color: string }[]
-  contributions: number[][]   // weeks × days (GitHub contribution grid)
-  pinnedRepos:   GitHubRepo[]
-}
-
 export interface GitHubRepo {
-  name:        string
+  name: string
   description: string
-  url:         string
-  stars:       number
-  forks:       number
-  language:    string
-  updatedAt:   string
-  topics:      string[]
+  url: string
+  language: string
+  updatedAt: string
+  stars: number
 }
 
-/* ── LeetCode ────────────────────────────────────────────────────────── */
-export interface LeetCodeStats {
-  username:       string
-  totalSolved:    number
-  easySolved:     number
-  mediumSolved:   number
-  hardSolved:     number
-  easyTotal:      number
-  mediumTotal:    number
-  hardTotal:      number
-  acceptanceRate: number
-  ranking:        number
-  streak:         number
-  recentSubmissions: {
-    title:    string
-    slug:     string
-    status:   'Accepted' | 'Wrong Answer' | 'Time Limit Exceeded'
-    language: string
-    time:     string
-  }[]
-}
-
-/* ── Nav ─────────────────────────────────────────────────────────────── */
+/* ── Navigation and search ───────────────────────────────────────────── */
 export interface NavItem {
-  label:     string
-  href:      string
-  icon?:     string
-  children?: NavItem[]
-  external?: boolean
-}
-
-/* ── Misc ────────────────────────────────────────────────────────────── */
-export interface TechItem {
-  name:  string
-  icon?: string
-  color?: string
-}
-
-export interface TimelineEntry {
-  year:        string
-  title:       string
-  description: string
-  type:        'education' | 'work' | 'achievement' | 'project'
-}
-
-export interface Certificate {
-  title:      string
-  issuer:     string
-  date:       string
-  credlyUrl?: string
-  image?:     string
+  label: string
+  href: string
+  id: string
 }
 
 export interface SearchResult {
-  type:    'blog' | 'project' | 'skill' | 'experience'
-  title:   string
+  type: 'blog' | 'project' | 'skill' | 'experience'
+  title: string
   excerpt: string
-  href:    string
-  tags:    string[]
-}
-
-export interface SiteConfig {
-  name:        string
-  title:       string
-  description: string
-  url:         string
-  author: {
-    name:     string
-    email:    string
-    linkedin: string
-    github:   string
-    medium:   string
-    leetcode: string
-    twitter?: string
-  }
-  og: {
-    image: string
-  }
+  href: string
+  tags: string[]
 }

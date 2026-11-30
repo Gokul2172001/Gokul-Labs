@@ -1,0 +1,15 @@
+{
+  "intro": "At Cameo, n8n runs alongside Jenkins in Docker. Beyond test automation, I build the workflows and integrations that deliver business reports and connect messaging channels.",
+  "pipelineTitle": "MIS report automation in n8n",
+  "pipeline": [
+    { "label": "Scheduled run", "detail": "Three sends a week, plus monthly schedules and pending-item reminders." },
+    { "label": "n8n workflow", "detail": "Formats the MIS reports: Full List, Top Sellers, Buyers, Top Holders and Promoters." },
+    { "label": "XLSX and PDF output", "detail": "Consolidated totals, validated for calculation accuracy." },
+    { "label": "Email delivery", "detail": "4 recipients, about 10 reports each." }
+  ],
+  "items": [
+    { "id": "whatsapp", "title": "WhatsApp API integration", "description": "Integrated the Meta WhatsApp API with n8n to provide chatbot connectivity in the Wisdom - Investor Query application.", "tags": ["n8n", "Meta WhatsApp API"] },
+    { "id": "gateway", "title": "AI-enabled gateway backend", "description": "Developed a backend gateway that extends n8n with capabilities it lacks natively or offers only in paid tiers.", "tags": ["n8n", "AI integration"] },
+    { "id": "mcp", "title": "MCP server (personal project)", "description": "A TypeScript server built with the Model Context Protocol SDK, with a ping handler and an add_numbers tool.", "tags": ["TypeScript", "MCP"] }
+  ]
+}

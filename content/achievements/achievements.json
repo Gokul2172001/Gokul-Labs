@@ -1,0 +1,25 @@
+{
+  "stats": [
+    { "value": "70+", "label": "LeetCode problems solved", "href": "https://leetcode.com/u/Gokul-QA/" },
+    { "value": "20+", "label": "Technical articles on Medium", "href": "https://medium.com/@gokul.elumalai12" },
+    { "value": "20+", "label": "Public GitHub repositories", "href": "https://github.com/Gokul2172001?tab=repositories" }
+  ],
+  "runtimeTitle": "How long the ACCURA suites take",
+  "runtimeNote": "Approximate run times. The API and UI suites each run on two parallel workers.",
+  "runtime": [
+    { "label": "Smoke", "minutes": 23, "display": "about 23 min", "kind": "suite" },
+    { "label": "API regression", "minutes": 18, "display": "about 18 min", "kind": "suite" },
+    { "label": "UI regression", "minutes": 40, "display": "about 40 min", "kind": "suite" },
+    { "label": "Full regression", "minutes": 60, "display": "about 1 hour", "kind": "combined" },
+    { "label": "Full regression with smoke", "minutes": 80, "display": "about 1 hour 20 min", "kind": "combined" }
+  ],
+  "results": [
+    { "title": "Defects found in ACCURA", "description": "Logged real defects, including security defects, sensitive data exposure in API responses and skipped UI validations. Developers fixed them." },
+    { "title": "Stable results", "description": "Identified and fixed 12 flaky tests. Failures in current runs are mainly application defects." },
+    { "title": "Faster tests", "description": "API-based login, session and cookie setup and direct navigation save about 15 to 20 seconds per test." }
+  ],
+  "certifications": [
+    { "title": "Selenium WebDriver with Java and TestNG", "issuer": "Udemy course" },
+    { "title": "REST Assured API testing with Java", "issuer": "Udemy course" }
+  ]
+}

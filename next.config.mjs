@@ -1,31 +1,20 @@
-import createMDX from '@next/mdx'
-import remarkGfm from 'remark-gfm'
-import rehypeHighlight from 'rehype-highlight'
-import rehypeSlug from 'rehype-slug'
-import rehypeAutolinkHeadings from 'rehype-autolink-headings'
-
-const withMDX = createMDX({
-  options: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeHighlight,
-      rehypeSlug,
-      [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-    ],
-  },
-})
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+  reactStrictMode: true,
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
-      { protocol: 'https', hostname: 'github-readme-stats.vercel.app' },
-      { protocol: 'https', hostname: 'leetcard.jacoblin.cool' },
-    ],
+    remotePatterns: [{ protocol: 'https', hostname: 'avatars.githubusercontent.com' }],
   },
-  experimental: { mdxRs: true },
+  // Old multi-page URLs now point at sections of the single-page portfolio.
+  async redirects() {
+    return [
+      { source: '/about', destination: '/#about', permanent: false },
+      { source: '/skills', destination: '/#skills', permanent: false },
+      { source: '/experience', destination: '/#experience', permanent: false },
+      { source: '/projects', destination: '/#projects', permanent: false },
+      { source: '/projects/:slug', destination: '/#projects', permanent: false },
+      { source: '/contact', destination: '/#contact', permanent: false },
+    ]
+  },
 }
 
-export default withMDX(nextConfig)
+export default nextConfig

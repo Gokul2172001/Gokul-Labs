@@ -1,33 +1,33 @@
 'use client'
-import { useState, useRef } from 'react'
-import { Copy, Check }      from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Check, Copy } from 'lucide-react'
 
 export function CodeBlock({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) {
-  const [copied, setCopied] = useState(false)
   const ref = useRef<HTMLPreElement>(null)
+  const [copied, setCopied] = useState(false)
 
   const copy = async () => {
-    const text = ref.current?.textContent ?? ''
-    await navigator.clipboard.writeText(text)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(ref.current?.textContent ?? '')
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
   }
 
   return (
-    <div className="relative group my-6">
-      <pre
-        {...props}
-        ref={ref}
-        className="overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[hsl(240_10%_5%)] p-5 text-sm"
-      >
+    <div className="group relative my-6">
+      <pre ref={ref} {...props}>
         {children}
       </pre>
       <button
+        type="button"
         onClick={copy}
-        aria-label={copied ? 'Copied!' : 'Copy code'}
-        className="absolute top-3 right-3 p-1.5 rounded-lg glass border border-[var(--border-default)] text-[var(--text-muted)] hover:text-[var(--text-primary)] opacity-0 group-hover:opacity-100 transition-all duration-200"
+        aria-label={copied ? 'Code copied' : 'Copy code'}
+        className="absolute right-3 top-3 rounded-md border border-line bg-surface p-1.5 text-muted opacity-0 transition-opacity hover:text-fg focus-visible:opacity-100 group-hover:opacity-100"
       >
-        {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
+        {copied ? <Check className="h-4 w-4 text-accent-ink" /> : <Copy className="h-4 w-4" />}
       </button>
     </div>
   )

@@ -1,0 +1,62 @@
+{
+  "role": "Software Development Engineer in Test",
+  "summary": "3.3 years of test automation with Playwright, TypeScript and Cucumber (BDD) on RTA and financial-services applications. I design frameworks where UI and API tests share one codebase, run them through Jenkins and Docker, and automate business reporting workflows with n8n.",
+  "facts": [
+    {
+      "label": "Current role",
+      "value": "SDET at Cameo Corporate Services Limited, since Aug 2025"
+    },
+    {
+      "label": "Experience",
+      "value": "3.3 years in test automation"
+    },
+    {
+      "label": "Domains",
+      "value": "RTA and financial services"
+    },
+    {
+      "label": "Automation",
+      "value": "Playwright, TypeScript, JavaScript, Cucumber (BDD), Page Object Model"
+    },
+    {
+      "label": "Delivery",
+      "value": "Jenkins, Docker, Postman and cURL, Apache JMeter, Jira, n8n"
+    },
+    {
+      "label": "Based in",
+      "value": "Chennai, India. Open to relocation."
+    }
+  ],
+  "about": [
+    "I'm a Software Development Engineer in Test with 3.3 years of experience in test automation. At Cameo Corporate Services I designed and extended a Playwright, TypeScript and Cucumber (BDD) framework in which UI and REST API tests share one codebase, and I contribute to automation across 24+ releases of RTA and financial-services applications.",
+    "Before Cameo, I worked on a similar stack at Alldirectionsource Technologies as part of a three-person QA team, testing APIs with Postman and running performance tests with JMeter. Today I also build n8n workflows and integrations, and I coordinate automation work with an intern and a manual tester."
+  ],
+  "focus": [
+    {
+      "title": "Framework design",
+      "description": "Layered hybrid frameworks that combine BDD, the Page Object Model and data-driven testing."
+    },
+    {
+      "title": "Release confidence",
+      "description": "Daily smoke tests on a Jenkins schedule, plus smoke and regression runs for each new build, with reports and debugging artifacts kept for every run."
+    },
+    {
+      "title": "Workflow automation",
+      "description": "n8n workflows and integrations, plus a backend gateway that extends what n8n offers out of the box."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Muthayammal Engineering College",
+      "degree": "Master of Computer Applications (MCA)",
+      "period": "Jul 2021 to Jun 2023",
+      "place": "Namakkal"
+    },
+    {
+      "institution": "Jairam Arts and Science College",
+      "degree": "Bachelor of Science, Computer Science",
+      "period": "Jun 2018 to Apr 2021",
+      "place": "Salem"
+    }
+  ]
+}

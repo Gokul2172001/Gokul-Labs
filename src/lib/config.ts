@@ -1,34 +1,31 @@
-import type { SiteConfig } from '@/types'
+import type { NavItem } from '@/types'
 
-export const siteConfig: SiteConfig = {
-  name:        'Gokul E',
-  title:       'Gokul E — SDET & QA Automation Engineer',
-  description: 'Software Development Engineer in Test with 2.8+ years building scalable automation frameworks. Expert in Playwright, TypeScript, Selenium, REST Assured, and AI-powered testing.',
-  url:         'https://gokul.dev',
+// Single source of truth for identity and links. Edit contact details here only.
+export const siteConfig = {
+  name: 'Gokul E',
+  title: 'Gokul E | SDET and QA Automation Engineer',
+  description:
+    'Software Development Engineer in Test with 3.3 years of experience in Playwright, TypeScript and Cucumber (BDD). Based in Chennai, India.',
+  url: 'https://gokul-e.vercel.app',
+  location: 'Chennai, India',
+  resumePath: '/Gokul_E_SDET_Resume.pdf',
+  resumeFileName: 'Gokul_E_SDET_Resume.pdf',
   author: {
-    name:     'Gokul E',
-    email:    'gokul.elumalai12@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/gokul-e-907192202',
-    github:   'https://github.com/Gokul2172001',
-    medium:   'https://medium.com/@gokul.elumalai12',
-    leetcode: 'https://leetcode.com/gokul',
+    email: 'gokul.elumalai31@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/gokul-e-207192202/',
+    github: 'https://github.com/Gokul2172001',
+    githubUser: 'Gokul2172001',
+    medium: 'https://medium.com/@gokul.elumalai12',
+    leetcode: 'https://leetcode.com/u/Gokul-QA/',
   },
-  og: {
-    image: '/images/og/og-default.png',
-  },
-}
+} as const
 
-export const navItems = [
-  { label: 'Home',        href: '/' },
-  { label: 'About',       href: '/about' },
-  { label: 'Experience',  href: '/experience' },
-  { label: 'Projects',    href: '/projects' },
-  { label: 'Blog',        href: '/blog' },
-  { label: 'Case Studies',href: '/case-studies' },
-  { label: 'Skills',      href: '/skills' },
-  { label: 'LeetCode',    href: '/leetcode' },
-  { label: 'GitHub',      href: '/github' },
-  { label: 'Resources',   href: '/resources' },
-  { label: 'Resume',      href: '/resume' },
-  { label: 'Contact',     href: '/contact' },
+export const navItems: NavItem[] = [
+  { label: 'About', href: '/#about', id: 'about' },
+  { label: 'Skills', href: '/#skills', id: 'skills' },
+  { label: 'Experience', href: '/#experience', id: 'experience' },
+  { label: 'Projects', href: '/#projects', id: 'projects' },
+  { label: 'Workflow and AI', href: '/#workflow', id: 'workflow' },
+  { label: 'Achievements', href: '/#achievements', id: 'achievements' },
+  { label: 'Contact', href: '/#contact', id: 'contact' },
 ]

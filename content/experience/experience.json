@@ -1,49 +1,48 @@
 [
   {
-    "id": "cameo-sdet",
+    "id": "cameo",
     "company": "Cameo Corporate Services Limited",
     "role": "SDET",
-    "type": "Full-time",
     "location": "Chennai, India",
     "startDate": "Aug 2025",
     "endDate": "Present",
     "current": true,
-    "description": "Designing and building scalable Playwright automation frameworks from scratch using TypeScript and Cucumber BDD. Driving 80% reduction in manual testing effort.",
-    "responsibilities": [
-      "Designed and implemented a Playwright Automation Framework from scratch using TypeScript and Cucumber BDD",
-      "Automated Key UI workflows and regression scenarios to improve testing efficiency",
-      "Built a developer-friendly execution and reporting interface with MSExcel integration",
-      "Implemented workflow automation using n8n with AI integration to support automation pipelines"
+    "context": "RTA and financial-services domain, IT team. 24+ releases, with a major release about every two months.",
+    "summary": "Designed and extended the Playwright, TypeScript and Cucumber (BDD) automation framework. UI and REST API tests share one codebase, and tag and test-type based execution keeps API and UI runs separate.",
+    "highlights": [
+      "Built the Custom Hybrid Framework, combining BDD, the Page Object Model and data-driven testing. IMAP-based OTP retrieval handles MFA in nearly all authenticated scenarios, and session, cache and cookie handling avoids repeated operations.",
+      "Maintain test data in Excel and convert it to JSON, so data-driven scenarios run 5 to 30 input combinations per form across varied field types.",
+      "Run automation through Jenkins: daily smoke tests on a schedule, and for each new build a smoke run, a regression run and a confirmation regression run, triggered manually.",
+      "Configured and run the automation environment, Jenkins and n8n in Docker containers.",
+      "Report through a custom dashboard that records suite run ID, release version, execution details, timings and basic test data. Reports are archived, and Playwright traces, screenshots and videos are kept for debugging."
     ],
-    "achievements": [
-      "Reduced manual testing report effort by ~80% through automation",
-      "Built complete Playwright framework from scratch — zero to production",
-      "Integrated n8n + AI for intelligent automation pipeline orchestration"
+    "details": [
+      "Automate API testing with Playwright API, with extra checks in Postman and cURL, and track defects in Jira.",
+      "Provide technical guidance and coordinate automation-related activities with an intern and a manual tester.",
+      "My n8n workflows, WhatsApp API integration and AI-enabled gateway backend are covered in the Workflow automation and AI section."
     ],
-    "technologies": ["Playwright", "TypeScript", "Cucumber", "BDD", "n8n", "MSExcel", "AI Integration"]
+    "technologies": ["Playwright", "TypeScript", "Cucumber (BDD)", "Page Object Model", "Playwright API", "Postman", "cURL", "Jenkins", "Docker", "n8n", "Jira"]
   },
   {
-    "id": "ads-junior",
+    "id": "alldirectionsource",
     "company": "Alldirectionsource Technologies Pvt Ltd",
     "role": "Junior Automation Test Engineer",
-    "type": "Full-time",
     "location": "Chennai, India",
     "startDate": "Aug 2023",
     "endDate": "Aug 2025",
     "current": false,
-    "description": "Built comprehensive automation frameworks for dynamic enterprise projects, led QA teams, and conducted API and performance testing across multiple client applications.",
-    "responsibilities": [
-      "Constructed and completed a comprehensive automation framework for dynamic projects",
-      "Conducted API Testing using Postman and REST Assured for performance and functionality validation",
-      "Managed Test Reports submissions post-build deployment for manual and automation tests",
-      "Led QA Team, provided demos and knowledge transfer to new joiners"
+    "context": "Teams of 7 to 10 people, three of them QA. Stack: Playwright, TypeScript, Cucumber, Page Object Model, Postman and JMeter.",
+    "summary": "Worked within a three-person QA team on dynamic, form-based projects.",
+    "highlights": [
+      "Prepared test plans and coordinated QA activities within the three-person QA team.",
+      "Worked with a Playwright, TypeScript and Cucumber (BDD) framework using the Page Object Model, and contributed test data handling for dynamic, form-based projects.",
+      "Tested APIs with Postman, identifying about 20 bugs, and later verified API regression with Playwright automation.",
+      "Performed performance testing with JMeter."
     ],
-    "achievements": [
-      "Led performance and penetration testing using JMeter identifying critical vulnerabilities",
-      "Built BDD + Playwright automation framework for CRE-Audit Data Management tool",
-      "Validated Throq Test automation dashboards ensuring stability of core workflows",
-      "Successfully onboarded and trained new QA team members"
+    "details": [
+      "Prepared and submitted post-build test reports for regular releases and for a major release about every two months.",
+      "Coordinated initial knowledge-transfer sessions for about 10 to 15 people."
     ],
-    "technologies": ["Selenium", "Java", "TestNG", "REST Assured", "Postman", "JMeter", "Playwright", "Cucumber", "BDD", "Agile"]
+    "technologies": ["Playwright", "TypeScript", "Cucumber (BDD)", "Page Object Model", "Postman", "JMeter"]
   }
 ]

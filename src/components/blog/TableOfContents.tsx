@@ -1,66 +1,55 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { List } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 
-interface Heading { id: string; text: string; level: number }
+interface Heading {
+  id: string
+  text: string
+  level: number
+}
 
 function extractHeadings(content: string): Heading[] {
-  const regex = /^(#{1,3})\s+(.+)$/gm
-  const results: Heading[] = []
-  let match
-  while ((match = regex.exec(content)) !== null) {
-    const level = match[1].length
-    const text  = match[2].replace(/[*_`]/g, '')
-    const id    = text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '')
-    results.push({ id, text, level })
+  const headings: Heading[] = []
+  for (const match of Array.from(content.matchAll(/^(#{2,3})\s+(.+)$/gm))) {
+    const text = match[2].replace(/[*_`]/g, '').trim()
+    const id = text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-')
+    headings.push({ id, text, level: match[1].length })
   }
-  return results
+  return headings
 }
 
 export function TableOfContents({ content }: { content: string }) {
-  const headings = extractHeadings(content)
-  const [active, setActive] = useState<string>('')
+  const headings = useMemo(() => extractHeadings(content), [content])
+  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
-      },
-      { rootMargin: '-20% 0% -70% 0%' },
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-20% 0px -70% 0px' },
     )
     headings.forEach(({ id }) => {
       const el = document.getElementById(id)
-      if (el) obs.observe(el)
+      if (el) observer.observe(el)
     })
-    return () => obs.disconnect()
+    return () => observer.disconnect()
   }, [headings])
 
-  if (!headings.length) return null
+  if (headings.length === 0) return null
 
   return (
-    <div className="glass border border-[var(--border-default)] rounded-2xl p-5">
-      <div className="flex items-center gap-2 mb-4 text-sm font-semibold text-[var(--text-primary)]">
-        <List className="h-4 w-4 text-brand-400" aria-hidden />
-        Table of Contents
-      </div>
-      <nav aria-label="Article sections">
-        <ul className="space-y-1">
-          {headings.map(({ id, text, level }) => (
-            <li key={id} style={{ paddingLeft: `${(level - 1) * 12}px` }}>
-              <a
-                href={`#${id}`}
-                className={`block py-1 text-xs leading-relaxed transition-colors ${
-                  active === id
-                    ? 'text-brand-400 font-medium'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                {text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <nav aria-label="Table of contents" className="rounded-lg border border-line bg-surface p-5">
+      <p className="mb-3 text-sm font-medium">On this page</p>
+      <ul className="space-y-1.5">
+        {headings.map((h) => (
+          <li key={h.id} style={{ paddingLeft: `${(h.level - 2) * 12}px` }}>
+            <a
+              href={`#${h.id}`}
+              className={active === h.id ? 'text-sm text-accent-ink' : 'text-sm text-muted hover:text-fg'}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

@@ -1,154 +1,148 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Sun, Moon, Search, Terminal } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { navItems } from '@/lib/config'
+import { navItems, siteConfig } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
-export function Navbar() {
-  const [open, setOpen]         = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [mounted, setMounted]   = useState(false)
-  const pathname = usePathname()
-  const { theme, setTheme }     = useTheme()
+const SECTION_IDS = navItems.map((n) => n.id)
 
-  useEffect(() => { setMounted(true) }, [])
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
+  const [mounted, setMounted] = useState(false)
+  const pathname = usePathname()
+  const { resolvedTheme, setTheme } = useTheme()
+
+  useEffect(() => setMounted(true), [])
+  useEffect(() => setOpen(false), [pathname])
+
+  // Highlight the nav link for the section currently in view (home page only).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  useEffect(() => { setOpen(false) }, [pathname])
+    if (pathname !== '/') {
+      setActive('')
+      return
+    }
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    )
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-35% 0px -60% 0px' },
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [pathname])
+
+  const isDark = resolvedTheme !== 'light'
 
   return (
-    <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-        scrolled
-          ? 'glass-strong border-b border-[var(--border-subtle)] py-3'
-          : 'py-5 bg-transparent',
-      )}
-    >
-      <div className="section-container flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600/20 border border-brand-500/30 group-hover:bg-brand-600/30 transition-colors">
-            <Terminal className="h-5 w-5 text-brand-400" />
-          </div>
-          <span className="font-mono font-bold text-lg tracking-tight text-gradient">
-            My Portfolio
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur">
+      <div className="container-page flex h-16 items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-3" aria-label="Gokul E, home">
+          <span
+            aria-hidden
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface text-sm font-semibold tracking-tight"
+          >
+            GE
           </span>
+          <span className="font-semibold tracking-tight">Gokul E</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
-          {navItems.slice(0, 8).map((item) => (
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
             <Link
-              key={item.href}
+              key={item.id}
               href={item.href}
+              aria-current={active === item.id ? 'true' : undefined}
               className={cn(
-                'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200',
-                pathname === item.href
-                  ? 'text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5',
+                'rounded-md px-3 py-2 text-sm transition-colors',
+                active === item.id ? 'text-fg' : 'text-muted hover:text-fg',
               )}
             >
-              {pathname === item.href && (
-                <motion.span
-                  layoutId="nav-active"
-                  className="absolute inset-0 rounded-lg bg-brand-600/15 border border-brand-500/20"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
-                />
-              )}
-              <span className="relative z-10">{item.label}</span>
+              <span
+                className={cn(
+                  'border-b-2 pb-0.5',
+                  active === item.id ? 'border-accent' : 'border-transparent',
+                )}
+              >
+                {item.label}
+              </span>
             </Link>
           ))}
-
-          {/* More dropdown */}
-          <div className="relative group">
-            <button className="px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-white/5 transition-colors">
-              More ↓
-            </button>
-            <div className="absolute right-0 top-full mt-2 w-44 glass-strong rounded-xl border border-[var(--border-default)] p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 shadow-glass">
-              {navItems.slice(8).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 rounded-lg transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <Link
             href="/search"
-            className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 rounded-lg transition-colors"
-            aria-label="Search"
+            aria-label="Search the site"
+            className="rounded-md p-2 text-muted transition-colors hover:text-fg"
           >
-            <Search className="h-5 w-5" />
+            <Search className="h-[18px] w-[18px]" />
           </Link>
-
           {mounted && (
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 rounded-lg transition-colors"
-              aria-label="Toggle theme"
+              type="button"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="rounded-md p-2 text-muted transition-colors hover:text-fg"
             >
-              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
             </button>
           )}
-
-          <Link
-            href="/contact"
-            className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-brand-600 hover:bg-brand-500 text-white transition-colors shadow-glow-sm"
+          <a
+            href={siteConfig.resumePath}
+            download={siteConfig.resumeFileName}
+            className="btn btn-primary ml-1 hidden !px-4 !py-2 text-sm sm:inline-flex"
           >
-            Hire Me
-          </Link>
-
+            <Download className="h-4 w-4" aria-hidden />
+            Resume
+          </a>
           <button
-            className="xl:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg transition-colors"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="rounded-md p-2 text-muted transition-colors hover:text-fg lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {open && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="xl:hidden overflow-hidden glass-strong border-t border-[var(--border-subtle)]"
+            id="mobile-nav"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-line bg-bg lg:hidden"
           >
-            <nav className="section-container py-4 grid grid-cols-2 gap-1" aria-label="Mobile navigation">
+            <nav aria-label="Mobile" className="container-page flex flex-col py-3">
               {navItems.map((item) => (
                 <Link
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
-                  className={cn(
-                    'px-4 py-3 text-sm font-medium rounded-lg transition-colors',
-                    pathname === item.href
-                      ? 'bg-brand-600/15 text-brand-400 border border-brand-500/20'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5',
-                  )}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-line py-3 text-muted transition-colors last:border-b-0 hover:text-fg"
                 >
                   {item.label}
                 </Link>
               ))}
+              <a
+                href={siteConfig.resumePath}
+                download={siteConfig.resumeFileName}
+                className="btn btn-primary mt-4"
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                Download resume
+              </a>
             </nav>
           </motion.div>
         )}

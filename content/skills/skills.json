@@ -1,20 +1,10 @@
 [
-  { "name": "Playwright",      "icon": "🎭", "category": "automation",   "proficiency": 95, "years": 2,   "featured": true },
-  { "name": "Selenium",        "icon": "🌐", "category": "automation",   "proficiency": 88, "years": 2.8, "featured": true },
-  { "name": "Appium",          "icon": "📱", "category": "automation",   "proficiency": 70, "years": 1,   "featured": true },
-  { "name": "TypeScript",      "icon": "💙", "category": "programming",  "proficiency": 90, "years": 2,   "featured": true },
-  { "name": "Java",            "icon": "☕", "category": "programming",  "proficiency": 85, "years": 2.8, "featured": true },
-  { "name": "JavaScript",      "icon": "🟨", "category": "programming",  "proficiency": 80, "years": 2,   "featured": true },
-  { "name": "REST Assured",    "icon": "🔌", "category": "api-testing",  "proficiency": 88, "years": 2.8, "featured": true },
-  { "name": "Postman",         "icon": "📮", "category": "api-testing",  "proficiency": 90, "years": 2.8, "featured": true },
-  { "name": "Playwright API",  "icon": "🔗", "category": "api-testing",  "proficiency": 85, "years": 1.5, "featured": true },
-  { "name": "JMeter",          "icon": "⚡", "category": "performance",  "proficiency": 82, "years": 2,   "featured": true },
-  { "name": "Cucumber/BDD",    "icon": "🥒", "category": "frameworks",   "proficiency": 90, "years": 2,   "featured": true },
-  { "name": "TestNG",          "icon": "🧪", "category": "frameworks",   "proficiency": 85, "years": 2.8, "featured": true },
-  { "name": "MCP Server",      "icon": "🤖", "category": "ai",           "proficiency": 78, "years": 0.5, "featured": true },
-  { "name": "n8n",             "icon": "🔄", "category": "tools",        "proficiency": 80, "years": 0.5, "featured": true },
-  { "name": "Git",             "icon": "🌿", "category": "tools",        "proficiency": 88, "years": 2.8, "featured": false },
-  { "name": "Maven",           "icon": "📦", "category": "tools",        "proficiency": 82, "years": 2.5, "featured": false },
-  { "name": "Agile/Scrum",     "icon": "🏃", "category": "methodologies","proficiency": 90, "years": 2.8, "featured": false },
-  { "name": "SDLC/STLC",      "icon": "🔁", "category": "methodologies","proficiency": 90, "years": 2.8, "featured": false }
+  { "id": "automation", "title": "Test automation", "items": ["Playwright", "TypeScript", "JavaScript", "Cucumber (BDD / Gherkin)", "UI and API automation", "Page Object Model", "Data-driven testing (Excel to JSON)", "Hybrid framework development", "Session and cookie handling", "IMAP-based OTP retrieval", "Tag-based and parallel execution"] },
+  { "id": "api", "title": "API testing", "items": ["Playwright API (APIRequestContext)", "REST API testing", "Postman", "cURL"] },
+  { "id": "testing", "title": "Testing practice", "items": ["Functional", "Regression", "Smoke", "Build verification", "Security (injection, JWT)", "Performance (JMeter)", "Accessibility (Lighthouse, axe-core, WAVE)", "Cross-cutting", "Test planning", "Release validation"] },
+  { "id": "cicd", "title": "CI/CD and infrastructure", "items": ["Jenkins", "Docker", "Git", "GitHub"], "note": "Docker is hands-on: a containerised automation environment, Jenkins and n8n." },
+  { "id": "reporting", "title": "Reporting and test management", "items": ["Custom execution dashboard", "Cucumber HTML and JSON reports", "Excel execution reports", "Allure result files", "Playwright traces, screenshots and videos", "Jira"] },
+  { "id": "workflow", "title": "Workflow automation and AI", "items": ["n8n", "Meta WhatsApp API integration", "Scheduled email automation", "AI-enabled gateway backend", "MCP server development (TypeScript)"] },
+  { "id": "languages", "title": "Languages and data", "items": ["TypeScript", "JavaScript", "SQL", "Oracle (test environment preparation and tracing)"] },
+  { "id": "personal", "title": "Personal projects and learning", "items": ["Java", "REST Assured", "Selenium WebDriver", "TestNG"], "note": "Used in personal projects and Udemy coursework, not in my professional roles." }
 ]

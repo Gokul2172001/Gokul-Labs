@@ -1,0 +1,23 @@
+[
+  {
+    "id": "playwright-pom",
+    "name": "Playwright-Typescript-Framework-POM",
+    "description": "A Playwright and TypeScript framework with the Page Object Model, feature files and step definitions.",
+    "technologies": ["Playwright", "TypeScript", "Page Object Model"],
+    "repoName": "Playwright-Typescript-Framework-POM"
+  },
+  {
+    "id": "mcp-server",
+    "name": "MCP Server",
+    "description": "A TypeScript server built with the Model Context Protocol SDK, with a ping handler and an add_numbers tool.",
+    "technologies": ["TypeScript", "Model Context Protocol SDK"],
+    "note": "Learning project. No public repository yet."
+  },
+  {
+    "id": "selenium-java",
+    "name": "Selenium WebDriver with Java",
+    "description": "Automation practice projects using Selenium WebDriver and Java.",
+    "technologies": ["Java", "Selenium WebDriver"],
+    "repoName": "Selenium-Webdriver-with-java-basic"
+  }
+]
